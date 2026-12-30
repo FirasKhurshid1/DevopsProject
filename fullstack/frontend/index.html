@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>My Notes</h1>
+    <input id="text" placeholder="New note">
+    <button id="add">Add</button>
+    <ul id="list"></ul>
+    <script>
+      const list = document.getElementById("list");
+      const input = document.getElementById("text");
+ 
+      async function load() {
+        const notes = await (await fetch("/api/notes")).json();
+        list.replaceChildren(...notes.map(note => {
+          const li = document.createElement("li");
+          li.textContent = note;
+          return li;
+        }));
+      }
+ 
+      document.getElementById("add").onclick = async () => {
+        if (!input.value) return;
+        await fetch("/api/notes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: input.value })
+        });
+        input.value = "";
+        load();
+      };
+ 
+      load();
+    </script>
+  </body>
+</html>
+ 
