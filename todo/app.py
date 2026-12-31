@@ -1,8 +1,9 @@
 from flask import Flask, request, redirect, render_template_string
 import redis
- 
+import os
+
 app = Flask(__name__)
-db = redis.Redis(host="redis", port=6379, decode_responses=True)
+db = redis.from_url(os.environ.get("REDIS_URL", "redis://redis:6379"), decode_responses=True)
  
 PAGE = """
 <h1>My To-Do List</h1>
@@ -37,5 +38,5 @@ def delete():
     db.lrem("tasks", 1, request.form["task"])
     return redirect("/")
  
-app.run(host="0.0.0.0", port=5000)
+app.run(host="0.0.0.0", port= int(os.environ.get("PORT", 5000)))
  
