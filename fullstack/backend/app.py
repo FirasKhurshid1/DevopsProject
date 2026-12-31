@@ -22,5 +22,5 @@ def add_note():
         conn.execute("INSERT INTO notes (text) VALUES (%s)", (request.json["text"],))
     return "", 201
  
-app.run(host="0.0.0.0", port=5000)
+app.run(host="0.0.0.0", port= int(os.environ.get("PORT", 5000)))
  
